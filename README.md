@@ -1,0 +1,58 @@
+# Game Demos
+
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/)
+
+《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
+
+- **电脑**用 WASD 或方向键移动，空格或 Shift 冲刺，按 1、2、3 选取升级模组。
+- **手机**横屏游玩，左手拖动摇杆，右手点按冲刺，升级时点选卡片。
+
+仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
+
+## 准备发布目录
+
+首次发布先克隆仓库。已有本地副本时，在干净的 `main` 分支执行 `git pull --ff-only origin main`，再开始修改。
+
+```sh
+git clone https://github.com/whois94/game-demos.git
+cd game-demos
+```
+
+## 添加游戏
+
+1. 选一个唯一的 `slug` 作为目录名，用小写字母或数字组成，可用单个连字符连接各段。不要占用 `assets` 和 `covers`。把完整发行包放进 `<slug>/`，入口为 `<slug>/index.html`。游戏内资源使用相对路径，以便从 `/game-demos/<slug>/` 加载。
+2. 将封面保存为 `covers/<slug>.webp`。建议使用 3∶2 横图，主体靠近画面中心。
+3. 在 [games.json](games.json) 的数组中复制一项，修改 `slug`、标题 `title`、副标题 `subtitle`、简介 `description`、标签数组 `tags` 和操作方式数组 `controls`。操作方式可选 `keyboard`、`mouse`、`touch`、`touch-landscape`（横屏触控）、`gamepad`。
+
+首页直接读取清单，无需构建。第一款游戏使用大卡片，其余游戏按清单顺序排列成网格。点击卡片即可进入对应目录。
+
+## 更新已有游戏
+
+保留原有 `slug` 和试玩链接，只更新该游戏目录中的发行包。封面或介绍有变化时，再更新对应的图片或清单。保留根目录的 `index.html`、`.nojekyll` 和 `assets/`，不要用单个游戏的导出目录覆盖整个仓库。
+
+《断轨协议》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `orbit-break/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL.txt`。
+
+## 预览与发布
+
+在仓库根目录校验清单并启动本地服务器。
+
+```sh
+python3 -m json.tool games.json > /dev/null
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+打开 [本地首页](http://127.0.0.1:8080/)，检查封面、卡片跳转和游戏启动。按 Ctrl+C 停止服务。
+
+以更新《断轨协议》为例，按实际改动选择暂存路径。发布其他游戏时替换游戏目录名和封面文件名。
+
+```sh
+git status --short
+git add -- orbit-break/ covers/orbit-break.webp games.json
+git diff --cached --stat
+git commit -m "更新《断轨协议》试玩版"
+git push origin main
+```
+
+GitHub Pages 从 `main` 分支根目录自动发布。在 [Actions](https://github.com/whois94/game-demos/actions) 确认对应提交部署成功，再从线上首页点卡片试玩。
+
+如果封面或资源返回 404，检查目录和文件名的大小写是否与清单一致。若页面仍显示旧版，确认部署的提交后强制刷新浏览器。

@@ -1,0 +1,190 @@
+:root {
+  color-scheme: light;
+  --paper: #f8f6ee;
+  --panel: #fffef9;
+  --ink: #1a1923;
+  --line: #1a1923;
+  --copy: #4a4956;
+  --quiet: #625f6d;
+  --dot: #dad8ce;
+  --rule: #bbb8b1;
+  --accent: #6543df;
+  --button: #6945ea;
+  --active: #5430d2;
+  --outline: #4720d3;
+  --highlight: #ffdf61;
+  --gap: clamp(1.5rem, 3.3vw, 2.75rem);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #161522;
+  --panel: #252435;
+  --ink: #faf9ff;
+  --line: #070710;
+  --copy: #e0dfef;
+  --quiet: #bdbbd0;
+  --dot: #302f43;
+  --rule: #54526a;
+  --accent: #baa8ff;
+  --button: #7049e2;
+  --active: #623ad9;
+  --outline: #ffdd67;
+  --highlight: #6552be;
+}
+* { box-sizing: border-box }
+[hidden], .symbols, :empty:is(p,ul) { display: none }
+body,h1,h2,p,ul { margin: 0 }
+body {
+  font-family: "PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  color: var(--ink);
+  background: var(--paper) radial-gradient(var(--dot) .85px, transparent 1px) center top / 18px 18px;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none }
+button { font: inherit; cursor: pointer; color: inherit; background: none; padding: 0; border: none }
+:focus-visible { outline: 3px solid var(--outline); outline-offset: 6px }
+svg { display: block; flex-shrink: 0 }
+ul { list-style: none; padding: 0 }
+.icon { width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.wrap { width: min(70rem, 90%); margin-inline: auto }
+header { background: var(--panel); border-bottom: 2px solid var(--line) }
+.bar,.brand,.theme,.repo,.heading,.tags,.controls,.controls li,.play,footer,.hearts { display: flex; align-items: center }
+.bar { min-height: 5rem; gap: 1rem }
+.brand { gap: .75rem; margin-right: auto }
+.brand span { font: 900 1.6rem/1 "Arial Black",Arial,system-ui,sans-serif; letter-spacing: -.045em; -webkit-text-stroke: .025em; transform: skewX(-7deg) }
+.theme { width: 2.75rem; height: 2.75rem; justify-content: center; border-radius: .625rem }
+.theme .icon { width: 1.5rem; height: 1.5rem }
+:root:not([data-theme="dark"]) .sun, [data-theme="dark"] .moon { display: none }
+.repo {
+  font: 700 1rem/1 Arial, sans-serif;
+  border: 2px solid var(--line);
+  gap: .5rem;
+  padding: 0 .875rem;
+  height: 2.75rem;
+  border-radius: .625rem;
+  box-shadow: 2px 2px 0 var(--line);
+}
+.repo .icon { width: 1rem; height: 1rem; stroke-width: 2.5 }
+.heading { gap: .875rem; padding-block: clamp(2.5rem,5vw,4rem) 2rem }
+h1 { position: relative; font-size: clamp(2rem,4vw,3rem); font-weight: 900; line-height: 1.25; letter-spacing: -.04em; -webkit-text-stroke: .02em }
+h1::before { content: ""; position: absolute; z-index: -1; left: -.03em; bottom: .04em; width: 102%; height: .29em; background: var(--highlight); transform: skewX(-9deg) rotate(-1.5deg) }
+.sparks { width: clamp(2rem, 4vw, 3.25rem); transform: translateY(-.375rem) }
+.spark { stroke: var(--ink); stroke-width: 2.5px; stroke-linejoin: miter }
+.count { margin-left: auto; font-weight: 650; font-size: 1rem; color: var(--copy) }
+#status { padding-block: 2rem; color: var(--copy) }
+#status button, noscript a { text-decoration: underline; font-weight: 700; color: var(--accent) }
+#games { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 2.25rem }
+.game {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 3px solid var(--line);
+  border-radius: 1.25rem;
+  overflow: hidden;
+  box-shadow: 6px 6px 0 var(--line);
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.game:first-child { grid-column: 1 / -1 }
+.cover { position: relative; aspect-ratio: 3 / 2; background: #dcd6fc; border-bottom: 3px solid var(--line); overflow: hidden }
+.cover img { position: absolute; width: 100%; height: 100%; object-fit: cover; object-position: 55% 35%; transition: transform .35s ease }
+.cover .placeholder { object-fit: contain; inset: 30%; width: 40%; height: 40% }
+.info { display: flex; flex: 1; flex-direction: column; padding: 2rem; min-width: 0; overflow-wrap: anywhere }
+.tags { gap: .5rem; flex-wrap: wrap; margin-bottom: 1.25rem }
+.tags li { background: #ded5ff; border: 1.5px solid var(--line); color: #1a1923; border-radius: .45rem; padding: .24rem .65rem; font-size: .8125rem; line-height: 1.4; font-weight: 700 }
+.tags li:nth-child(3n+2) { background: #ffecab }
+.tags li:nth-child(3n) { background: #c0f2dd }
+h2 { font-size: 2rem; font-weight: 900; letter-spacing: -.025em; line-height: 1.22; -webkit-text-stroke: .015em }
+.subtitle { color: var(--accent); font: bold .94rem/1.4 ui-monospace,"SFMono-Regular",Menlo,monospace; letter-spacing: .14em; margin-top: .375rem }
+.description { font-size: 1rem; color: var(--copy); line-height: 1.8; text-wrap: balance; margin-block: 1.125rem 1.5rem }
+.controls { gap: .5rem 1.375rem; font-size: .9375rem; line-height: 1.5; font-weight: 550; color: var(--copy); margin-top: auto; flex-wrap: wrap }
+.controls li { gap: .5rem }
+.controls .icon { width: 1.375rem; height: 1.375rem }
+.play {
+  color: white;
+  background: var(--button);
+  justify-content: center;
+  font-weight: 750;
+  font-size: 1.125rem;
+  letter-spacing: .05em;
+  gap: .625rem;
+  min-height: 3.5rem;
+  border: 2.5px solid var(--line);
+  border-radius: .75rem;
+  box-shadow: 3px 3px 0 var(--line);
+  margin-top: 1.375rem;
+}
+footer { margin-block: clamp(3rem,6vw,5rem) 2rem; padding-top: 1.5rem; border-top: 2px dashed var(--rule); justify-content: space-between; color: var(--quiet); font: 600 .875rem/1.5 ui-monospace,Menlo,monospace }
+.hearts { gap: .375rem }
+.hearts svg { width: 1.375rem; height: 1.25rem }
+@media (min-width: 54rem) {
+  .game:first-child { display: grid; grid-template-columns: 56% minmax(0,1fr) }
+  .game:first-child .cover { aspect-ratio: auto; border: none; border-right: 3px solid var(--line); min-height: min(38vw,27rem) }
+  .game:first-child .info { padding: var(--gap) }
+  .game:first-child h2 { font-size: clamp(2.25rem, 3.75vw, 3rem) }
+  .game:first-child .description { font-size: 1.0625rem }
+  .game:first-child .play { min-height: 3.75rem }
+}
+@media (max-width: 53.99rem) {
+  .wrap { width: min(90%,37rem) }
+  #games { grid-template-columns: minmax(0,1fr) }
+  .bar { min-height: 4.5rem }
+  .heading { padding-block: 2rem 1.5rem }
+  .game { border-radius: 1rem; box-shadow: 4px 4px 0 var(--line) }
+}
+@media (min-width: 36rem) and (max-height: 31.25rem) and (orientation: landscape) {
+  .wrap { width: min(92%,60rem) }
+  .bar { min-height: 3.25rem }
+  .brand img { width: 2rem; height: auto }
+  .brand span { font-size: 1.125rem }
+  .repo { height: 2.25rem; font-size: .875rem; padding-inline: .625rem }
+  .heading { padding-block: .75rem; gap: .5rem }
+  h1 { font-size: 1.5rem }
+  .sparks { width: 1.625rem; transform: none }
+  .count { font-size: .875rem }
+  .game:first-child { display: grid; grid-template-columns: 49% minmax(0,1fr) }
+  .game:first-child .cover { aspect-ratio: auto; min-height: 15rem; border: none; border-right: 3px solid var(--line) }
+  .game:first-child .info { padding: 1rem 1.125rem 1.125rem }
+  .tags { margin-bottom: .5rem }
+  .tags li { font-size: .75rem; padding: .125rem .5rem }
+  .game:first-child h2 { font-size: 1.625rem }
+  .subtitle { margin-top: .125rem; font-size: .75rem }
+  .game:first-child .description { font-size: .875rem; line-height: 1.45; margin-block: .375rem .625rem }
+  .controls { font-size: .8125rem }
+  .controls .icon { width: 1.125rem; height: 1.125rem }
+  .game:first-child .play { margin-top: .625rem; min-height: 2.75rem; font-size: 1rem }
+  footer { margin-block: 1.5rem 1rem; padding-top: .75rem }
+}
+@media (max-width: 35rem) {
+  .bar { gap: .375rem; min-height: 4rem }
+  .brand { gap: .5rem }
+  .brand img { width: 2.25rem; height: auto }
+  .brand span { font-size: 1.15rem }
+  .repo { width: 2.75rem; justify-content: center; border: none; box-shadow: none; padding: 0 }
+  .repo > svg:first-child { width: 1.4rem; height: 1.4rem }
+  .repo span,.repo .icon { display: none }
+  .heading { gap: .5rem; padding-block: 2rem 1.375rem }
+  h1 { font-size: 1.875rem }
+  .count { font-size: .875rem }
+  .game { border-width: 2px }
+  .cover { border-bottom-width: 2px }
+  .info { padding: 1.25rem 1.25rem 1.5rem }
+  .tags { margin-bottom: .875rem; gap: .375rem }
+  .tags li { font-size: .75rem; padding: .1875rem .5rem }
+  .description { margin-block: .75rem 1.125rem; font-size: .96875rem; line-height: 1.7 }
+  .controls { font-size: .875rem }
+  .play { min-height: 3.125rem; margin-top: 1rem }
+  footer { margin-block: 2.25rem 1.5rem; padding-top: 1rem }
+  .hearts svg { width: 1.125rem; height: 1rem }
+}
+@media (hover:hover) {
+  .theme:hover,.repo:hover { background: var(--highlight) }
+  .game:hover { transform: translate(-2px,-3px); box-shadow: 8px 9px 0 var(--line) }
+  .game:hover .cover img { transform: scale(1.035) }
+  .game:hover .play { background: var(--active) }
+}
+.game:active { transform: translate(3px,3px); box-shadow: 2px 2px 0 var(--line) }
+@media (prefers-reduced-motion: reduce) {
+  .game,.cover img { transition: none }
+  .game:hover,.game:active,.game:hover .cover img { transform: none }
+}
