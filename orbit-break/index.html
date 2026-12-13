@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111e">
+<meta name="description" content="驾驶 07 号机甲，坚守轨道平台 120 秒，消灭外星虫后。支持电脑键盘与手机横屏触控。">
+<title>断轨协议 · ORBIT BREAK</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+* { box-sizing: border-box }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none; background:#040b14; color:#f4f9ff; font-family:system-ui,sans-serif; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none }
+[hidden] { display:none !important }
+main { position:absolute; inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); display:grid; place-items:center; container-type:size }
+#canvas { display:block; outline:none; width:min(100cqw,177.77778cqh) !important; height:min(56.25cqw,100cqh) !important; touch-action:none }
+.panel { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; background:radial-gradient(ellipse at 70% 110%,#123152,#061220 66%); text-align:center; padding:20px }
+h1 { font:bold italic clamp(32px,7vmin,84px)/1.2 system-ui,sans-serif; letter-spacing:-.05em; margin:0 }
+em { color:#ff7a36 }
+.mark { font:700 12px/1.6 monospace; color:#70deff; letter-spacing:.22em; margin-bottom:14px }
+#track { width:min(65vw,400px); height:5px; background:#193148; margin:23px 0 14px; transform:skew(-18deg); overflow:hidden }
+#fill { height:100%; width:4%; transition:width .18s; background:#ff7a36 }
+p { color:#c4d7ea; margin:4px; font-size:16px; max-width:32em }
+button { color:#061220; border:none; font:700 17px system-ui; padding:.7em 2em; margin-top:16px; background:#ff7a36; cursor:pointer }
+#rotate { display:none; gap:10px }
+#rotate svg { width:90px; margin:0 auto 12px; color:#ff7934 }
+#rotate strong { font-size:24px }
+@media (orientation:portrait) and (any-pointer:coarse) { #rotate { display:grid } }
+</style>
+</head>
+<body>
+<main><canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="断轨协议游戏画面"></canvas></main>
+<div class="panel" id="loading" role="status">
+  <div class="mark">ORBITAL DEFENSE　/　07</div>
+  <h1>ORBIT <em>BREAK</em></h1>
+  <div id="track"><div id="fill"></div></div>
+  <p id="message">正在载入断轨协议…</p>
+  <button hidden id="retry" type="button">重新加载</button>
+</div>
+<div class="panel" id="rotate">
+  <svg viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="8" y="39" width="72" height="39" rx="6"/><path d="M70 54v9M18 29A25 24 0 0 1 62 18l4 8m-15-3 15 3 2-15"/>
+  </svg>
+  <strong>请将手机横过来</strong>
+  <p>左侧滑动移动，右手点按冲刺</p>
+  <p>若画面没有旋转，请关闭竖屏锁定</p>
+</div>
+<script src="index.js"></script>
+<script>
+const config = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":1450428,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const canvas = document.querySelector('#canvas');
+const message = document.querySelector('#message');
+const retry = document.querySelector('#retry');
+const loading = document.querySelector('#loading');
+const portrait = matchMedia('(orientation:portrait) and (any-pointer:coarse)');
+retry.onclick = () => location.reload();
+function updateFocus() {
+  if (document.hidden || portrait.matches) {
+    canvas.blur();
+    window.dispatchEvent(new Event('blur'));
+  } else if (loading.hidden) {
+    canvas.focus({preventScroll:true});
+  }
+}
+portrait.addEventListener('change',updateFocus);
+document.addEventListener('visibilitychange',updateFocus);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('touchmove',e => e.preventDefault(),{passive:false});
+function failure(err) {
+  console.error(err);
+  loading.hidden = false;
+  message.textContent = '加载失败，请检查网络并使用支持 WebGL 2 的浏览器。';
+  retry.hidden = false;
+}
+async function boot() {
+  const missing = Engine.getMissingFeatures({threads:false});
+  if (missing.length) throw Error(missing.join(', '));
+  const engine = new Engine(config);
+  await engine.startGame({
+    canvas,
+    canvasResizePolicy:0,
+    onProgress(current,total) {
+      if (!total) return;
+      const percent = Math.min(100, Math.round(current*100/total));
+      document.querySelector('#fill').style.width = Math.max(4,percent)+'%';
+      message.textContent = percent < 100 ? '正在加载机甲与战场　'+percent+'%' : '正在启动机甲…';
+    },
+    onExit: code => { if (code) failure('引擎退出 '+code); }
+  });
+  requestAnimationFrame(() => { loading.hidden = true; updateFocus(); });
+}
+boot().catch(failure);
+</script>
+</body>
+</html>
+
