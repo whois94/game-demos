@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -11,6 +11,11 @@
 
 - **电脑**按 Tab 切换模式，回车开打。1P 用 WASD 移动跳防，J、K、L、U 出招。2P 用方向键和数字键 1 至 4。
 - **手机**横屏点选左右立绘，再点头像选人。摇杆左右移动、上推跳跃、下拉防御。右侧四键出招，双人模式每人各用半屏。
+
+《3D Ball》是一款 3D 弹球游戏。第一人称发射弹球，拆掉 1,000 个方块。捡起碎块回基地换币，升级能力，还能换到分裂球和爆炸球。
+
+- **电脑**首次点击画面捕获鼠标，用 WASD 移动、移动鼠标转视角、点按左键发射，空格跳跃，E 键互动，按 1、2、3 切换球槽，Esc 释放鼠标。
+- **手机**横屏游玩，左手拖动摇杆移动，右侧滑动转向，按住发射键发射，点按跳跃与交互，点底部球槽切换球种。
 
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
@@ -34,6 +39,8 @@ cd game-demos
 ## 更新已有游戏
 
 保留原有 `slug` 和试玩链接，只更新该游戏目录中的发行包。封面或介绍有变化时，再更新对应的图片或清单。保留根目录的 `index.html`、`.nojekyll` 和 `assets/`，不要用单个游戏的导出目录覆盖整个仓库。
+
+《3D Ball》使用单线程 Web 导出，`3d-ball/` 下保留引擎许可 `Godot-LICENSE.txt` 和字体许可 `OFL.txt`。
 
 《断轨协议》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `orbit-break/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL.txt`。
 

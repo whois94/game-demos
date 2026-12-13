@@ -14,5 +14,13 @@
     "description": "天台球场，九组选手。派边牧出击，甩出飞旋披萨，或让兔耳三杰联手进攻。挑战电脑或和朋友同屏对打，攒满怒气释放奥义。",
     "tags": ["2D 格斗", "街机", "1–2 人"],
     "controls": ["keyboard", "touch-landscape"]
+  },
+  {
+    "slug": "3d-ball",
+    "title": "3D Ball",
+    "subtitle": "BLOCK BREAKER",
+    "description": "发射弹球，拆掉 1,000 个方块。捡起碎块回基地换币，升级能力，试试分裂球和爆炸球。",
+    "tags": ["3D 弹球", "第一人称", "单人"],
+    "controls": ["keyboard", "mouse", "touch-landscape"]
   }
 ]
