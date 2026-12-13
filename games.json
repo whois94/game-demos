@@ -6,5 +6,13 @@
     "description": "驾驶 07 号机甲抵御外星虫群，收集晶体升级武装。在轨道平台上坚守 120 秒，迎战虫后。",
     "tags": ["3D 生存", "科幻机甲", "单人"],
     "controls": ["keyboard", "touch-landscape"]
+  },
+  {
+    "slug": "after-hours",
+    "title": "下班开打！",
+    "subtitle": "AFTER HOURS",
+    "description": "天台球场，九组选手。派边牧出击，甩出飞旋披萨，或让兔耳三杰联手进攻。挑战电脑或和朋友同屏对打，攒满怒气释放奥义。",
+    "tags": ["2D 格斗", "街机", "1–2 人"],
+    "controls": ["keyboard", "touch-landscape"]
   }
 ]

@@ -1,11 +1,16 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
 - **电脑**用 WASD 或方向键移动，空格或 Shift 冲刺，按 1、2、3 选取升级模组。
 - **手机**横屏游玩，左手拖动摇杆，右手点按冲刺，升级时点选卡片。
+
+《下班开打！》是一款 2D 格斗游戏。九组选手中任选一组，在天台球场挑战电脑或与朋友同屏对战。单局 60 秒，满怒可释放奥义。
+
+- **电脑**按 Tab 切换模式，回车开打。1P 用 WASD 移动跳防，J、K、L、U 出招。2P 用方向键和数字键 1 至 4。
+- **手机**横屏点选左右立绘，再点头像选人。摇杆左右移动、上推跳跃、下拉防御。右侧四键出招，双人模式每人各用半屏。
 
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 

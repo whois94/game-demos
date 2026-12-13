@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0c0e1c">
+<title>下班开打！ · AFTER HOURS</title>
+<meta name="description" content="日落天台，九组选手。选一名角色或兔耳三人组，人机过招或同屏对打。支持键盘与手机横屏触控。">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html,body{background:#090a13;width:100%;height:100%;overflow:hidden;margin:0;color:#fffaf0;font-family:system-ui,sans-serif;overscroll-behavior:none;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+#stage{position:fixed;inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0);display:grid;place-items:center;container-type:size}
+canvas{display:block;outline:none;width:100% !important;height:100% !important;max-width:177.77778vh;max-height:56.25vw;touch-action:none}
+@supports(width:1cqw){canvas{max-width:177.77778cqh;max-height:56.25cqw}}
+.panel{display:grid;place-content:center;justify-items:center;position:fixed;inset:0;text-align:center;background:radial-gradient(circle,#24293e 1.25px,transparent 1.6px) 0 0 / 10px 10px,#101325}
+.panel:before,.panel:after{content:"";position:absolute;inset:0 auto 0 -25vw;width:40vw;background:#ff554a;transform:skew(-13deg);border-right:1vw solid #8c2e37;box-shadow:1vw 0 #101325,1.6vw 0 #ff534c}
+.panel:after{left:auto;right:-25vw;transform:rotate(180deg) skew(-13deg);background:#33ccff;border-color:#0b67b3;box-shadow:1vw 0 #101325,1.6vw 0 #33ccff}
+h1{font-size:clamp(38px,9vmin,80px);font-style:italic;font-weight:1000;line-height:1;letter-spacing:-.05em;text-shadow:-3px 6px #d73528;margin:0 0 20px;z-index:1}
+b{color:#ffdf39}
+small{font:italic 900 12px/2 system-ui,sans-serif;letter-spacing:.25em}
+p{line-height:1.6;color:#d0d5ec;font-size:clamp(14px,2.8vmin,19px);margin:14px auto 0;max-width:60vw}
+#track{width:min(50vw,430px);height:11px;background:#414762;transform:skew(-18deg);margin:22px 0 0}
+#fill{height:100%;width:3%;background:#ffdf39;transition:width .2s}
+#retry{font-size:18px;font-weight:800;border:0;color:#111528;background:#ffdf39;transform:skew(-8deg);padding:12px 36px;margin-top:20px;cursor:pointer}
+#turn{display:none}
+#turn strong{font-size:24px}
+#turn svg{margin:34px 0 18px;color:#ffdf39}
+@media (orientation:portrait) and (any-pointer:coarse){
+ #turn{display:grid}
+ .panel:before,.panel:after{width:33vw;transform:skew(-8deg)}
+ .panel:after{transform:rotate(180deg) skew(-8deg)}
+}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="canvas" width="1440" height="810" tabindex="0" aria-label="下班开打！支持键盘和手机横屏触控的格斗游戏">请使用支持 WebGL 2 的浏览器。</canvas>
+</div>
+<main class="panel" role="status">
+  <h1>下班<b>开打!</b></h1>
+  <small>AFTER HOURS</small>
+  <div id="track"><div id="fill"></div></div>
+  <p id="message">正在前往天台球场…</p>
+  <button id="retry" hidden>重新加载</button>
+</main>
+<div id="turn" class="panel" role="status">
+  <h1>下班<b>开打!</b></h1>
+  <small>AFTER HOURS</small>
+  <svg viewBox="0 0 110 92" width="102" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+    <rect x="9" y="37" width="92" height="46" rx="9"/><path d="M87 56v8M21 22Q47 -1 75 21M75 8v14H61"/>
+  </svg>
+  <strong>请将手机横过来</strong>
+  <p>左手控制摇杆，右手点按出招<br>若无法旋转，请关闭竖屏锁定</p>
+</div>
+<script src="index.js"></script>
+<script>
+const canvas = document.querySelector('canvas');
+const loading = document.querySelector('main');
+const fill = document.querySelector('#fill');
+const message = document.querySelector('#message');
+const retry = document.querySelector('#retry');
+const portrait = matchMedia('(orientation:portrait) and (any-pointer:coarse)');
+function focusGame() {
+  if (document.hidden || portrait.matches) {
+    canvas.blur();
+    window.dispatchEvent(new Event('blur'));
+  } else if (loading.hidden) {
+    canvas.focus({preventScroll:true});
+  }
+}
+portrait.addEventListener('change',focusGame);
+document.addEventListener('visibilitychange',focusGame);
+canvas.addEventListener('contextmenu',e=>e.preventDefault());
+retry.onclick = ()=>location.reload();
+function failed(error) {
+  console.error(error);
+  loading.hidden=false;
+  retry.hidden=false;
+  message.textContent=location.protocol==='file:'?'请通过 HTTP 服务器打开游戏。':'加载失败，请检查网络并使用支持 WebGL 2 的浏览器。';
+}
+async function boot() {
+  const missing=Engine.getMissingFeatures({threads:false});
+  if (missing.length) throw new Error(missing.join(', '));
+  const runtime=new Engine({executable:'index',canvas,canvasResizePolicy:0,focusCanvas:true,fileSizes:{"index.wasm":39514754,"index.pck":10416816}});
+  await runtime.startGame({
+    onProgress(current,total) {
+      if (!total) return;
+      const percent=Math.min(100,Math.floor(100*current/total));
+      fill.style.width=Math.max(3,percent)+'%';
+      message.textContent=percent<100?'载入角色和场景　'+percent+'%':'正在准备对战…';
+    },
+    onExit(code) { if(code) failed('Engine exit '+code); }
+  });
+  requestAnimationFrame(()=>{loading.hidden=true;focusGame()});
+}
+boot().catch(failed);
+</script>
+</body>
+</html>
