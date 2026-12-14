@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -21,6 +21,11 @@
 
 - **电脑**先点击画面捕获鼠标，用 WASD 移动，移动鼠标转向。浏览器未允许捕获时，按住右键拖动转向。对准金币按住左键采挖，对准存款机按住 E 交存，点按 E 操作设施。按 Tab 打开工坊，按 1 至 4 切换工具，Esc 暂停。
 - **手机**横屏游玩，左手拖动摇杆移动，右侧滑动转向。按住「采挖」可边挖边转向，按住「交互」交存，点按「交互」操作设施。点「切换」更换工具，右上角可打开工坊或暂停。
+
+《初入地城 · 遗忘矿坑》是一款回合制地城冒险游戏。在工会招募五名伙伴，组建最多四人的小队。深入矿坑，清怪开箱，挑战第三层的石羊守护者。在「队伍 → 招式演示」可以预览六个职业。
+
+- **电脑**用 WASD 或点地移动，点怪接战，按 Tab 切换目标。按 1 至 4 选择普攻、日光、横扫或防御。按 F 切换自动战斗，清怪后靠近宝箱按 E 开箱。
+- **手机**横屏点地或拖动移动，点怪选择目标，点下方招式行动。右下角可以切换自动战斗。离开游戏前记得回工会结算。
 
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
@@ -44,6 +49,8 @@ cd game-demos
 ## 更新已有游戏
 
 保留原有 `slug` 和试玩链接，只更新该游戏目录中的发行包。封面或介绍有变化时，再更新对应的图片或清单。保留根目录的 `index.html`、`.nojekyll` 和 `assets/`，不要用单个游戏的导出目录覆盖整个仓库。
+
+《初入地城 · 遗忘矿坑》使用单线程 Web 导出。更新 `forgotten-mine/` 时请保留引擎与第三方许可 `godot-licenses.txt` 和字体许可 `noto_sans_sc_ofl.txt`。
 
 《潮汐铸币所》使用单线程 Web 导出。更新 `3d-coins/` 时请保留引擎与第三方许可 `godot_license.txt` 和字体许可 `noto_sans_sc_ofl.txt`、`barlow_condensed_ofl.txt`。
 
