@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>潮汐铸币所 · Tidemark Mint</title>
+	<style>
+		html, body, canvas {
+			margin: 0;
+			overflow: hidden;
+			overscroll-behavior: none;
+			touch-action: none;
+			user-select: none;
+			-webkit-user-select: none;
+			-webkit-touch-callout: none;
+		}
+		body {
+			background: #07181e;
+			color: #f6e5bd;
+			font: 16px/1.5 system-ui, sans-serif;
+			text-align: center;
+		}
+		canvas { display: block; outline: none; }
+		#loading {
+			position: fixed;
+			inset: 0;
+			display: grid;
+			place-content: center;
+			justify-items: center;
+			background: #07181e;
+			padding: 1rem;
+		}
+		h1 { letter-spacing: .16em; margin: 0; }
+		progress { width: min(65vw, 22rem); accent-color: #49d7b7; }
+		#rotate { display: none; }
+		@media (orientation: portrait) and (any-pointer: coarse) {
+			#rotate {
+				display: block;
+				position: fixed;
+				inset: 10% 0 auto;
+				pointer-events: none;
+			}
+		}
+	</style>
+	<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+</head>
+<body>
+	<canvas id="canvas" tabindex="0"></canvas>
+	<div id="loading" role="status">
+		<h1>潮汐铸币所</h1>
+		<p id="message">正在加载金库...</p>
+		<progress aria-label="加载进度"></progress>
+		<noscript>请启用 JavaScript 后重试。</noscript>
+	</div>
+	<div id="rotate">请将手机横过来游玩</div>
+	<script src="index.js"></script>
+	<script>
+		const progress = document.querySelector('progress');
+		const message = document.getElementById('message');
+
+		function afterPaint() {
+			return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+		}
+
+		async function start() {
+			const missing = Engine.getMissingFeatures({ threads: false });
+			if (missing.length) {
+				throw new Error('请使用支持 WebGL 2 和 WebAssembly 的浏览器。' + missing.join(' '));
+			}
+			const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":22242524,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+			config.onProgress = (current, total) => {
+				if (total > 0) progress.value = current / total;
+			};
+			const engine = new Engine(config);
+			const pack = config.mainPack || `${config.executable}.pck`;
+			await Promise.all([engine.init(config.executable), engine.preloadFile(pack, pack)]);
+
+			// 单线程启动会占用主线程，先让浏览器绘出提示，再交给引擎。
+			message.textContent = '正在准备 3D 画面，首次启动需要一些时间...';
+			progress.value = 1;
+			await afterPaint();
+			await engine.start({ args: ['--main-pack', pack, ...config.args] });
+			await afterPaint();
+			document.getElementById('loading').remove();
+		}
+
+		start().catch(error => {
+			progress.remove();
+			message.textContent = '加载失败，请刷新重试。' + error;
+			console.error(error);
+		});
+	</script>
+</body>
+</html>
+

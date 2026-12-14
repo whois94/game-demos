@@ -22,5 +22,13 @@
     "description": "发射弹球，拆掉 1,000 个方块。捡起碎块回基地换币，升级能力，试试分裂球和爆炸球。",
     "tags": ["3D 弹球", "第一人称", "单人"],
     "controls": ["keyboard", "mouse", "touch-landscape"]
+  },
+  {
+    "slug": "3d-coins",
+    "title": "潮汐铸币所",
+    "subtitle": "TIDEMARK MINT",
+    "description": "地下六层藏着 100 万枚金币，腰袋却只能装 25 枚。徒手捡起第一枚，攒钱买磁铁、修货梯，直到最后一枚入库。",
+    "tags": ["3D 收集", "第一人称", "单人"],
+    "controls": ["keyboard", "mouse", "touch-landscape"]
   }
 ]
