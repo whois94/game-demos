@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -26,6 +26,11 @@
 
 - **电脑**用 WASD 或点地移动，点怪接战，按 Tab 切换目标。按 1 至 4 选择普攻、日光、横扫或防御。按 F 切换自动战斗，清怪后靠近宝箱按 E 开箱。
 - **手机**横屏点地或拖动移动，点怪选择目标，点下方招式行动。右下角可以切换自动战斗。离开游戏前记得回工会结算。
+
+《星环裂变：铁核幸存者》是一款 3D 俯视角机甲幸存者游戏。驾驶试作机「先锋-07」，在星环-9 试验场自动开火、拾取晶体、三选一强化，坚守 4 分钟并击破首领「天罚·泰坦」。三档难度、五种武器与六套被动系统，每局都能拼出不同构筑。
+
+- **电脑**用 WASD 或方向键移动，空格或 Shift 冲刺；升级时按 1、2、3 或点击卡片，Esc 暂停，H 打开作战手册，M 静音。标题界面可直接选择初始武装与难度。
+- **手机**横屏游玩，左侧拖动移动，右下点按冲刺，右上角暂停；升级、暂停与结算界面直接点选。
 
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
@@ -57,6 +62,8 @@ cd game-demos
 《3D Ball》使用单线程 Web 导出，`3d-ball/` 下保留引擎许可 `Godot-LICENSE.txt` 和字体许可 `OFL.txt`。
 
 《断轨协议》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `orbit-break/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL.txt`。
+
+《星环裂变：铁核幸存者》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `stellar-core/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL-NotoSansSC.txt`、`OFL-Orbitron.txt`。
 
 ## 预览与发布
 

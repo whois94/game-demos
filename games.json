@@ -38,5 +38,13 @@
     "description": "招募伙伴，深入三层矿坑。清怪开箱，沿暗道寻找六件珍宝。亲自指挥回合战斗，或让队伍自动迎战。",
     "tags": ["地城探险", "回合策略", "单人"],
     "controls": ["keyboard", "mouse", "touch-landscape"]
+  },
+  {
+    "slug": "stellar-core",
+    "title": "星环裂变：铁核幸存者",
+    "subtitle": "STELLAR CORE",
+    "description": "驾驶人形机甲「先锋-07」，在星环-9 试验场迎战裂变集群。自动开火、拾取晶体、三选一强化，坚守 4 分钟并击破首领「天罚·泰坦」。",
+    "tags": ["3D 生存", "科幻机甲", "单人"],
+    "controls": ["keyboard", "mouse", "touch-landscape"]
   }
 ]

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040b18">
+<meta name="description" content="驾驶人形机甲「先锋-07」，在星环-9 试验场迎战裂变集群。自动开火、拾取晶体、三选一强化，坚守 4 分钟并击破首领「天罚·泰坦」。支持电脑键盘鼠标与手机横屏触控。">
+<title>星环裂变：铁核幸存者</title>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
+
+<style>
+* { box-sizing: border-box }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none; background:#030912; color:#eaf6ff; font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; touch-action:none; -webkit-user-select:none; user-select:none; -webkit-touch-callout:none; -webkit-tap-highlight-color:transparent }
+[hidden] { display:none !important }
+main { position:absolute; inset:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0); display:grid; place-items:center; container-type:size; background:#02060d }
+#canvas { display:block; outline:none; width:min(100cqw,177.77778cqh) !important; height:min(56.25cqw,100cqh) !important; touch-action:none; background:#040b18 }
+.panel { position:fixed; inset:0; display:grid; place-content:center; justify-items:center; background:radial-gradient(ellipse at 72% 108%,#123c66 0%,#081a30 42%,#030912 78%); text-align:center; padding:24px; overflow:hidden }
+.panel::before { content:""; position:absolute; inset:-20%; background-image:linear-gradient(rgba(53,242,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(53,242,255,.055) 1px,transparent 1px); background-size:64px 64px; transform:perspective(520px) rotateX(58deg) translateY(18%); mask-image:radial-gradient(ellipse at 50% 62%,#000 0%,transparent 70%); pointer-events:none }
+.panel > * { position:relative }
+.mark { font:700 12px/1.6 ui-monospace,"SF Mono",Menlo,monospace; color:#8fe9ff; letter-spacing:.24em; margin-bottom:14px }
+h1 { font-size:clamp(38px,8.4vmin,92px); font-weight:900; letter-spacing:.04em; line-height:1.08; margin:0; color:#eef8ff; text-shadow:0 0 34px rgba(53,242,255,.32),0 4px 0 rgba(0,0,0,.35) }
+h1 em { font-style:normal; color:#35f2ff }
+.sub { font:700 clamp(13px,2.1vmin,20px)/1.4 ui-monospace,"SF Mono",Menlo,monospace; letter-spacing:.34em; color:#ff9a45; margin:12px 0 0 }
+.cnsub { font-size:clamp(14px,2.2vmin,20px); letter-spacing:.42em; color:#b8d2e8; margin:12px 0 0; padding-left:.42em }
+#track { width:min(66vw,420px); height:6px; background:#122a42; margin:28px 0 14px; transform:skew(-18deg); overflow:hidden; border:1px solid rgba(53,242,255,.22) }
+#fill { height:100%; width:4%; transition:width .2s; background:linear-gradient(90deg,#35f2ff,#ff8a2a) }
+p { color:#b9cde0; margin:5px; font-size:15px; line-height:1.6; max-width:34em }
+.hint { color:#6f8ba6; font-size:12.5px; margin-top:16px; letter-spacing:.06em }
+button { color:#05101c; border:none; font:800 16px/1 inherit; padding:1em 2.2em; margin-top:18px; background:#ff8a2a; cursor:pointer; clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%) }
+button:hover { background:#ffa251 }
+#rotate { display:none; gap:10px; background:radial-gradient(ellipse at 50% 40%,#123152,#030912 78%) }
+#rotate svg { width:92px; margin:0 auto 14px; color:#35f2ff }
+#rotate strong { font-size:26px; font-weight:900; letter-spacing:.06em }
+@media (orientation:portrait) and (any-pointer:coarse) { #rotate { display:grid } }
+</style>
+</head>
+<body>
+<main><canvas id="canvas" tabindex="0" width="1280" height="720" aria-label="星环裂变：铁核幸存者 游戏画面"></canvas></main>
+<div class="panel" id="loading" role="status">
+  <div class="mark">STELLAR CORE // SITE 09</div>
+  <h1>星环<em>裂变</em></h1>
+  <div class="sub">STELLAR CORE</div>
+  <div class="cnsub">铁核幸存者 · MECHA SURVIVORS</div>
+  <div id="track"><div id="fill"></div></div>
+  <p id="message">正在载入机甲与战场…</p>
+  <button hidden id="retry" type="button">重新加载</button>
+  <p class="hint">电脑：WASD 移动 · 空格冲刺 · 1/2/3 选强化<br>手机：横屏，左侧拖动移动，右下点按冲刺</p>
+</div>
+<div class="panel" id="rotate">
+  <svg viewBox="0 0 90 90" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <rect x="8" y="39" width="72" height="39" rx="6"/><path d="M70 54v9M18 29A25 24 0 0 1 62 18l4 8m-15-3 15 3 2-15"/>
+  </svg>
+  <strong>请将手机横过来</strong>
+  <p>左侧拖动移动，右下点按冲刺，右上角暂停</p>
+  <p>若画面没有旋转，请关闭竖屏锁定</p>
+</div>
+<script src="index.js"></script>
+<script>
+const config = {"args":[],"canvasResizePolicy":0,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":20579528,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const canvas = document.querySelector('#canvas');
+const message = document.querySelector('#message');
+const fill = document.querySelector('#fill');
+const retry = document.querySelector('#retry');
+const loading = document.querySelector('#loading');
+const portrait = matchMedia('(orientation:portrait) and (any-pointer:coarse)');
+retry.onclick = () => location.reload();
+function updateFocus() {
+  if (document.hidden || portrait.matches) {
+    canvas.blur();
+    window.dispatchEvent(new Event('blur'));
+  } else if (loading.hidden) {
+    canvas.focus({preventScroll:true});
+  }
+}
+portrait.addEventListener('change', updateFocus);
+document.addEventListener('visibilitychange', updateFocus);
+canvas.addEventListener('contextmenu', e => e.preventDefault());
+canvas.addEventListener('touchmove', e => e.preventDefault(), {passive:false});
+function failure(err) {
+  console.error(err);
+  loading.hidden = false;
+  message.textContent = '加载失败，请检查网络并使用支持 WebGL 2 的浏览器。';
+  retry.hidden = false;
+}
+async function boot() {
+  const missing = Engine.getMissingFeatures({threads:false});
+  if (missing.length) throw Error(missing.join(', '));
+  const engine = new Engine(config);
+  await engine.startGame({
+    canvas,
+    canvasResizePolicy: 0,
+    onProgress(current, total) {
+      if (!total) return;
+      const percent = Math.min(100, Math.round(current * 100 / total));
+      fill.style.width = Math.max(4, percent) + '%';
+      message.textContent = percent < 100 ? '正在载入机甲与战场　' + percent + '%' : '正在启动机甲…';
+    },
+    onExit: code => { if (code) failure('引擎退出 ' + code); }
+  });
+  requestAnimationFrame(() => { loading.hidden = true; updateFocus(); });
+}
+boot().catch(failure);
+</script>
+</body>
+</html>
+
