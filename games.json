@@ -51,7 +51,7 @@
     "slug": "seaside-shop",
     "title": "海风商店",
     "subtitle": "SEASIDE SHOP",
-    "description": "一手只能拿四件，先搬哪一罐？左右滑动转身，搬开上层商品，摆满一列就能开新货架。第三关有 90 件货等你整理。",
+    "description": "六个空格，先拿哪一件？左右滑动找货，认准瓶装和罐装，摆满一列就能开下一批。第三关从 90 件商品中挑出 72 件，分 12 批上架。",
     "tags": ["3D 理货", "竖屏", "单人"],
     "controls": ["keyboard", "mouse", "touch"]
   }
