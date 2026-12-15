@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -31,6 +31,11 @@
 
 - **电脑**用 WASD 或方向键移动，空格或 Shift 冲刺；升级时按 1、2、3 或点击卡片，Esc 暂停，H 打开作战手册，M 静音。标题界面可直接选择初始武装与难度。
 - **手机**横屏游玩，左侧拖动移动，右下点按冲刺，右上角暂停；升级、暂停与结算界面直接点选。
+
+《海风商店》是一款竖屏 3D 理货游戏。先移开压在上面的商品，再把同类商品放上货架。摆满一列就能解锁下一列。第三关「周末高峰」有 72 件商品要上架，另有 18 件紫色商品可以退货。「提前开」和「借提篮」使用模拟激励广告。
+
+- **电脑**用鼠标点选商品和亮起的价签，左右拖动、按方向键或 A / D 转身，按空格往返货架和货物区。
+- **手机**竖屏左右滑动转身，点按商品拿取，点下方按钮回到货架，再点亮起的价签批量上架。点顶部关卡号可选关。
 
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
@@ -64,6 +69,8 @@ cd game-demos
 《断轨协议》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `orbit-break/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL.txt`。
 
 《星环裂变：铁核幸存者》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `stellar-core/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL-NotoSansSC.txt`、`OFL-Orbitron.txt`。
+
+《海风商店》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新 `seaside-shop/` 时请保留引擎与第三方许可 `NOTICES.txt` 和字体许可 `OFL-NotoSansSC.txt`。
 
 ## 预览与发布
 
