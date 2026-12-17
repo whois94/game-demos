@@ -79,7 +79,7 @@ cd game-demos
 
 《海风商店》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新 `seaside-shop/` 时请保留引擎与第三方许可 `NOTICES.txt` 和字体许可 `OFL-NotoSansSC.txt`。
 
-《开店之前 · 补货小队》使用 Three.js 和 Rapier。更新时将 Web 压缩包的内容完整解压到 `before-opening/`，保留 `THIRD_PARTY_NOTICES.txt`。浏览器需支持 WebGL 2 和 WebAssembly。
+《开店之前 · 补货小队》使用 Three.js，商品落点由 Rapier 在打包前算好。更新时将 Web 压缩包内容完整替换到 `before-opening/`，保持入口与 `assets/` 下的脚本、样式、三个数据包版本一致，保留 `THIRD_PARTY_NOTICES.txt`。浏览器需支持 WebGL 2 和 WebP。
 
 ## 预览与发布
 
