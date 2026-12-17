@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -39,6 +39,11 @@
 - **电脑**用鼠标点击商品，左右拖动、按左右方向键或 A / D 转身。
 - **手机**竖屏左右滑动或点顶部两侧的地名切换区域，点按商品取货。点顶部关卡号可选关。
 
+《开店之前 · 补货小队》是一款竖屏 3D 补货解谜游戏。开店前，你有三个车位，选列首订单派车收货。车装满才腾出位置，派出的订单不能撤回。五关均可自由选择，后三关分别要应对四列订单竞争、左右货道独立下移和两辆车同时出发的联单。
+
+- **电脑**点击列首订单或金色底行的商品，也可以按数字键 1 至 4 选列。按 Esc 跳过开场。
+- **手机**竖屏点按订单或底行商品。同款有多张可选订单时，再点选其中一张。点左上角的关卡号选关。
+
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
 ## 准备发布目录
@@ -73,6 +78,8 @@ cd game-demos
 《星环裂变：铁核幸存者》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新时请一起替换 `stellar-core/` 下的 `index.html`、`.js`、`.wasm`、`.pck` 和其他配套资源，保留引擎与字体许可文件 `NOTICES.txt`、`OFL-NotoSansSC.txt`、`OFL-Orbitron.txt`。
 
 《海风商店》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新 `seaside-shop/` 时请保留引擎与第三方许可 `NOTICES.txt` 和字体许可 `OFL-NotoSansSC.txt`。
+
+《开店之前 · 补货小队》使用 Three.js 和 Rapier。更新时将 Web 压缩包的内容完整解压到 `before-opening/`，保留 `THIRD_PARTY_NOTICES.txt`。浏览器需支持 WebGL 2 和 WebAssembly。
 
 ## 预览与发布
 

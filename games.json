@@ -54,5 +54,13 @@
     "description": "左右滑动找货，点中需求商品就能上架。暂存满四格就会失败！从侧翻的货筐到拥挤的补货车，第三关要从 162 件商品里选出 72 件。",
     "tags": ["3D 理货解谜", "竖屏", "单人"],
     "controls": ["keyboard", "mouse", "touch"]
+  },
+  {
+    "slug": "before-opening",
+    "title": "开店之前 · 补货小队",
+    "subtitle": "BEFORE OPENING",
+    "description": "三辆补货车，五关开店挑战。看准底行商品，挑一张订单发车。第四关要兼顾两条货道，第五关还要为成对出发的联单留出两个车位。",
+    "tags": ["3D 解谜", "竖屏", "单人"],
+    "controls": ["keyboard", "mouse", "touch"]
   }
 ]
