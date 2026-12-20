@@ -62,5 +62,13 @@
     "description": "三辆补货车，五关开店挑战。看准底行商品，挑一张订单发车。第四关要兼顾两条货道，第五关还要为成对出发的联单留出两个车位。",
     "tags": ["3D 解谜", "竖屏", "单人"],
     "controls": ["keyboard", "mouse", "touch"]
+  },
+  {
+    "slug": "takeout-rush",
+    "title": "外卖开跑！· 骑手小队",
+    "subtitle": "TAKEOUT RUSH",
+    "description": "从西湖早市到全城爆单，三关考验派单顺序。最多同时派出三名骑手，先取哪一份，才能让横跨两格的西湖醋鱼落下来？",
+    "tags": ["取餐解谜", "竖屏", "单人"],
+    "controls": ["keyboard", "mouse", "touch"]
   }
 ]
