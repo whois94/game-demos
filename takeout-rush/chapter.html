@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0c6869" />
+    <link rel="icon" href="./assets/lemon-BKtp14lF.webp" />
+    <title>外卖开跑！· 骑手小队</title>
+    <script type="module" crossorigin src="./assets/index-BOqYAutr.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/icons-BKu0VtIY.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-DxgcD0km.css">
+  </head>
+  <body>
+    <main id="takeout" aria-label="外卖开跑！">
+      <header>
+        <button id="levels" aria-label="选择关卡"></button>
+        <div id="count">
+          <div><span>已取餐</span><strong id="score"></strong></div>
+          <div class="meter"><i></i></div>
+        </div>
+        <button id="sound" aria-label="声音"></button>
+        <button id="pause" data-icon="pause" aria-label="暂停"></button>
+      </header>
+      <div class="awning"></div>
+      <section id="counter" aria-label="出餐台">
+        <div id="board">
+          <div id="line"></div>
+          <div id="dishes"></div>
+        </div>
+        <div id="tip" role="status" hidden></div>
+      </section>
+      <section id="road" aria-label="骑手从左向右经过餐品时取餐">
+        <div class="markings"></div>
+        <div id="parking"></div>
+        <div id="riding"></div>
+      </section>
+      <section id="tickets">
+        <div class="dispatch-row">
+          <div id="slots" aria-label="骑手状态"></div>
+          <div id="opening-label" aria-hidden="true"><i data-icon="clip"></i><span id="opening-step">有新订单！</span></div>
+          <button id="skip-opening" aria-label="跳过开场"></button>
+        </div>
+        <div id="orders" aria-label="点列首小票派出骑手"></div>
+      </section>
+      <footer>
+        <button id="restart"><i data-icon="again"></i>重开</button>
+        <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11q7 0 7 6v3"/></svg>撤回</button>
+        <button id="hint"><i data-icon="bulb"></i>提示</button>
+        <button id="speed"><i data-icon="fast"></i><span>1×</span></button>
+        <button id="help" aria-label="怎么玩"><i data-icon="help"></i></button>
+      </footer>
+      <canvas id="kitchen" aria-hidden="true"></canvas>
+      <section id="welcome" aria-label="外卖开跑！" hidden>
+        <div class="shop-sign"><span id="edition"></span><h1>外卖开跑<em>！</em></h1></div>
+        <div class="parade">
+          <div class="team"></div>
+          <div class="menu-art">
+            <img src="./assets/bao-CL7S5h6L.webp" alt="" />
+            <img src="./assets/fish-DEYRY_mq.webp" alt="" />
+            <img src="./assets/tea-4lO4A503.webp" alt="" />
+          </div>
+        </div>
+        <div class="start-actions">
+          <button id="open-shop">开摊接单 <i data-icon="fast"></i></button>
+          <button id="lab-map" hidden>选择玩法</button>
+          <div class="shop-links">
+            <button id="pick-music"></button>
+            <a id="switch-mode"></a>
+            <a id="campaign-switch" href="./campaign.html">主线 · 50 关</a>
+          </div>
+          <a id="lab-switch" href="./lab.html">新玩法 · 21 关</a>
+        </div>
+      </section>
+      <div id="fx" aria-hidden="true"></div>
+    </main>
+    <dialog id="popup" aria-labelledby="title"></dialog>
+  </body>
+</html>
