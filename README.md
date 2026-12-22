@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/) · [《外卖开跑！》主线 50 关](https://whois94.github.io/game-demos/takeout-rush/campaign.html) · [原版三关](https://whois94.github.io/game-demos/takeout-rush/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/) · [《外卖开跑！》主线 50 关](https://whois94.github.io/game-demos/takeout-rush/) · [原版三关](https://whois94.github.io/game-demos/takeout-rush/demo.html)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -44,9 +44,11 @@
 - **电脑**点击列首订单或金色底行的商品，也可以按数字键 1 至 4 选列。按 Esc 跳过开场。
 - **手机**竖屏点按订单或底行商品。同款有多张可选订单时，再点选其中一张。点左上角的关卡号选关。
 
-《外卖开跑！· 骑手小队》是一款竖屏取餐解谜游戏。最多同时派出三名骑手，取走下层餐品会让上面的菜落到取餐线。[主线五十关](takeout-rush/campaign.html)分为五章，逐步引入大盘菜、套餐、联单、隐藏餐品、隐藏订单、现做和双出餐区。可随时选关，派错单可撤回。
+《外卖开跑！· 骑手小队》是一款竖屏取餐解谜游戏。打开游戏直接进入[五章 50 关主线](takeout-rush/)，可按进度续关或自由选关。开局有三名骑手，取走下层餐品会让上面的菜落到取餐线。五章逐步引入大盘菜、套餐、联单、隐藏餐品、隐藏订单、现做和双出餐区。
 
-[原版三关](takeout-rush/)保留原有入口。点开场页下方的「主线 · 50 关」即可进入主线，也可以单独体验[早市篇十关](takeout-rush/chapter.html)或[新玩法二十一关](takeout-rush/lab.html)。各入口独立记录通关进度。
+每关免费提示 1 次。完成或跳过新手教学后，撤回和骑手增援可通过模拟激励广告解锁。增援会加入一名粉色骑手，并额外赠送撤回和提示各 1 次，仅本局有效。
+
+[原版三关](takeout-rush/demo.html)、[早市篇十关](takeout-rush/chapter.html)和[新玩法二十一关](takeout-rush/lab.html)保留独立试玩入口，进度与主线分开。
 
 - **电脑**点击列首小票或金色取餐线上的餐品，也可以按数字键 1 至 4 选列。按 Esc 跳过开场。
 - **手机**竖屏点「开摊接单」，点按小票或取餐线上的餐品派单。遇到同款多单时再点一张小票。点左上角的关卡号选关。

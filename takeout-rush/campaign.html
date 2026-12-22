@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#0c6869" />
     <link rel="icon" href="./assets/lemon-BKtp14lF.webp" />
     <title>外卖开跑！· 骑手小队</title>
-    <script type="module" crossorigin src="./assets/index-BOqYAutr.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/icons-BKu0VtIY.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-DxgcD0km.css">
+    <script type="module" crossorigin src="./assets/index--cjoCliu.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/icons-Bpbc8NE-.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-haCgHfpf.css">
   </head>
   <body>
     <main id="takeout" aria-label="外卖开跑！">
@@ -37,6 +37,12 @@
       <section id="tickets">
         <div class="dispatch-row">
           <div id="slots" aria-label="骑手状态"></div>
+          <button id="call-support" hidden aria-label="呼叫骑手增援，本局增加一名骑手"></button>
+          <div id="recovery" hidden>
+            <span id="recovery-message" role="status"></span>
+            <button id="rewind"><i data-icon="undo"></i>撤回</button>
+            <button id="dismiss-recovery" data-icon="close" aria-label="收起提醒"></button>
+          </div>
           <div id="opening-label" aria-hidden="true"><i data-icon="clip"></i><span id="opening-step">有新订单！</span></div>
           <button id="skip-opening" aria-label="跳过开场"></button>
         </div>
@@ -44,7 +50,7 @@
       </section>
       <footer>
         <button id="restart"><i data-icon="again"></i>重开</button>
-        <button id="undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h11q7 0 7 6v3"/></svg>撤回</button>
+        <button id="undo"><i data-icon="undo"></i>撤回</button>
         <button id="hint"><i data-icon="bulb"></i>提示</button>
         <button id="speed"><i data-icon="fast"></i><span>1×</span></button>
         <button id="help" aria-label="怎么玩"><i data-icon="help"></i></button>
@@ -65,10 +71,10 @@
           <button id="lab-map" hidden>选择玩法</button>
           <div class="shop-links">
             <button id="pick-music"></button>
-            <a id="switch-mode"></a>
-            <a id="campaign-switch" href="./campaign.html">主线 · 50 关</a>
+            <a id="switch-mode" hidden></a>
+            <a id="campaign-switch" href="./campaign.html" hidden>主线 · 50 关</a>
           </div>
-          <a id="lab-switch" href="./lab.html">新玩法 · 21 关</a>
+          <a id="lab-switch" href="./lab.html" hidden>新玩法 · 21 关</a>
         </div>
       </section>
       <div id="fx" aria-hidden="true"></div>
