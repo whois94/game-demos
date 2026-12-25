@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/) · [《外卖开跑！》主线 50 关](https://whois94.github.io/game-demos/takeout-rush/) · [原版三关](https://whois94.github.io/game-demos/takeout-rush/demo.html) · [《外卖开跑！》Pixi 版](https://whois94.github.io/game-demos/takeout-rush-pixi/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -44,17 +44,6 @@
 - **电脑**点击列首订单或金色底行的商品，也可以按数字键 1 至 4 选列。按 Esc 跳过开场。
 - **手机**竖屏点按订单或底行商品。同款有多张可选订单时，再点选其中一张。点左上角的关卡号选关。
 
-《外卖开跑！· 骑手小队》是一款竖屏取餐解谜游戏。打开游戏直接进入[五章 50 关主线](takeout-rush/)，可按进度续关或自由选关。开局有三名骑手，取走下层餐品会让上面的菜落到取餐线。五章逐步引入大盘菜、套餐、联单、隐藏餐品、隐藏订单、现做和双出餐区。
-
-每关免费提示 1 次。完成或跳过新手教学后，撤回和骑手增援可通过模拟激励广告解锁。增援会加入一名粉色骑手，并额外赠送撤回和提示各 1 次，仅本局有效。
-
-[原版三关](takeout-rush/demo.html)、[早市篇十关](takeout-rush/chapter.html)和[新玩法二十一关](takeout-rush/lab.html)保留独立试玩入口，进度与主线分开。
-
-- **电脑**点击列首小票或金色取餐线上的餐品，也可以按数字键 1 至 4 选列。按 Esc 跳过开场。
-- **手机**竖屏点「开摊接单」，点按小票或取餐线上的餐品派单。遇到同款多单时再点一张小票。点左上角的关卡号选关。
-
-[《外卖开跑！》Pixi 版](takeout-rush-pixi/)保留五章 50 关，用实时 3D 模型呈现餐品和骑手。在同一浏览器中与原版共用主线进度。另可试玩 [Pixi 三关](takeout-rush-pixi/demo.html)、[早市篇十关](takeout-rush-pixi/chapter.html)和[新玩法二十一关](takeout-rush-pixi/lab.html)。
-
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
 ## 准备发布目录
@@ -91,10 +80,6 @@ cd game-demos
 《海风商店》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新 `seaside-shop/` 时请保留引擎与第三方许可 `NOTICES.txt` 和字体许可 `OFL-NotoSansSC.txt`。
 
 《开店之前 · 补货小队》使用 Three.js，商品落点由 Rapier 在打包前算好。更新时将 Web 压缩包内容完整替换到 `before-opening/`，保持入口与 `assets/` 下的脚本、样式、三个数据包版本一致，保留 `THIRD_PARTY_NOTICES.txt`。浏览器需支持 WebGL 2 和 WebP。
-
-《外卖开跑！· 骑手小队》使用 Three.js 播放开场，餐品下落轨迹由 Rapier 预先计算。更新时将 `build/takeout-rush-web.zip` 的内容完整解压到独立目录 `takeout-rush/`，保留 `THIRD_PARTY_NOTICES.txt`。请勿覆盖超市版所在的 `before-opening/`。
-
-《外卖开跑！》Pixi 版使用 PixiJS 和 WebGL 2。更新时将 `build/pixi-web.zip` 完整解压到 `takeout-rush-pixi/`，保留 `THIRD_PARTY_NOTICES.txt` 和各入口的相对路径。原版目录 `takeout-rush/` 单独维护。
 
 ## 预览与发布
 

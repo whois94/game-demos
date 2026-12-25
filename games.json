@@ -62,21 +62,5 @@
     "description": "三辆补货车，五关开店挑战。看准底行商品，挑一张订单发车。第四关要兼顾两条货道，第五关还要为成对出发的联单留出两个车位。",
     "tags": ["3D 解谜", "竖屏", "单人"],
     "controls": ["keyboard", "mouse", "touch"]
-  },
-  {
-    "slug": "takeout-rush",
-    "title": "外卖开跑！· 骑手小队",
-    "subtitle": "TAKEOUT RUSH",
-    "description": "从早市小摊跑到一街两店，闯过五章 50 关。看准小票派骑手，拼套餐、接联单。忙不过来时，叫上粉色骑手来帮忙！",
-    "tags": ["取餐解谜", "竖屏", "单人"],
-    "controls": ["keyboard", "mouse", "touch"]
-  },
-  {
-    "slug": "takeout-rush-pixi",
-    "title": "外卖开跑！· Pixi 版",
-    "subtitle": "TAKEOUT RUSH · PIXIJS",
-    "description": "用实时 3D 画面重玩五章 50 关。盯紧取餐线，安排骑手接力送餐，挑战一街两店的双店订单。",
-    "tags": ["取餐解谜", "实时 3D", "竖屏"],
-    "controls": ["keyboard", "mouse", "touch"]
   }
 ]
