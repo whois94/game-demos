@@ -62,5 +62,13 @@
     "description": "三辆补货车，五关开店挑战。看准底行商品，挑一张订单发车。第四关要兼顾两条货道，第五关还要为成对出发的联单留出两个车位。",
     "tags": ["3D 解谜", "竖屏", "单人"],
     "controls": ["keyboard", "mouse", "touch"]
+  },
+  {
+    "slug": "wrist-wars",
+    "title": "腕力擂台",
+    "subtitle": "WRIST WARS",
+    "description": "和少林和尚、东洋忍者、小孩哥等九位高手掰手腕。盯紧对手的肩膀，顶住猛攻，卸力反击。每赢一场选一项强化，看看你能连胜几场！",
+    "tags": ["3D 对决", "竖屏", "单人"],
+    "controls": ["keyboard", "mouse", "touch"]
   }
 ]

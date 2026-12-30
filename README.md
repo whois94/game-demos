@@ -1,6 +1,6 @@
 # Game Demos
 
-[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/)
+[打开展示首页](https://whois94.github.io/game-demos/) · [直接试玩《断轨协议》](https://whois94.github.io/game-demos/orbit-break/) · [直接试玩《下班开打！》](https://whois94.github.io/game-demos/after-hours/) · [直接试玩《3D Ball》](https://whois94.github.io/game-demos/3d-ball/) · [直接试玩《潮汐铸币所》](https://whois94.github.io/game-demos/3d-coins/) · [直接试玩《初入地城 · 遗忘矿坑》](https://whois94.github.io/game-demos/forgotten-mine/) · [直接试玩《星环裂变：铁核幸存者》](https://whois94.github.io/game-demos/stellar-core/) · [直接试玩《海风商店》](https://whois94.github.io/game-demos/seaside-shop/) · [直接试玩《开店之前 · 补货小队》](https://whois94.github.io/game-demos/before-opening/) · [直接试玩《腕力擂台》](https://whois94.github.io/game-demos/wrist-wars/)
 
 《断轨协议》是一款 3D 机甲生存游戏。主炮自动射击，守住平台 120 秒后击败虫后即可获胜。
 
@@ -44,6 +44,11 @@
 - **电脑**点击列首订单或金色底行的商品，也可以按数字键 1 至 4 选列。按 Esc 跳过开场。
 - **手机**竖屏点按订单或底行商品。同款有多张可选订单时，再点选其中一张。点左上角的关卡号选关。
 
+《腕力擂台》是第一人称掰手腕游戏。跟老周练习，再挑战九位风格各异的高手。把手压到左垫即可获胜，20 秒到时在左侧或中线也算赢。每赢一场从三项强化中选一项。每轮落败后可选择观看 5 秒模拟广告，使用大力丸重赛一次。
+
+- **手机**竖屏按住屏幕，上滑发力，下滑回耐。顶停对手后，若他的肩还在冲，快速下滑让他扑空，再上滑反压。
+- **电脑**按住鼠标上下拖动，或按住空格配合方向键上、下调力。按 Esc 暂停。
+
 仓库公开托管展示首页和各游戏的 Web 发行包。请把源工程、录屏和密钥留在仓库外。
 
 ## 准备发布目录
@@ -80,6 +85,8 @@ cd game-demos
 《海风商店》使用 Godot 的 Compatibility 渲染器和单线程 Web 导出。更新 `seaside-shop/` 时请保留引擎与第三方许可 `NOTICES.txt` 和字体许可 `OFL-NotoSansSC.txt`。
 
 《开店之前 · 补货小队》使用 Three.js，商品落点由 Rapier 在打包前算好。更新时将 Web 压缩包内容完整替换到 `before-opening/`，保持入口与 `assets/` 下的脚本、样式、三个数据包版本一致，保留 `THIRD_PARTY_NOTICES.txt`。浏览器需支持 WebGL 2 和 WebP。
+
+《腕力擂台》使用 Three.js 和 PixiJS。更新时将 Web 发行包内容整体替换到 `wrist-wars/`，保持入口、`assets/`、`arena.webp`、`title.webp` 和 `THIRD_PARTY_NOTICES.txt` 版本一致。浏览器需支持 WebGL 2 和 WebP。
 
 ## 预览与发布
 
